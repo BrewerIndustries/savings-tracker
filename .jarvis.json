@@ -3,7 +3,36 @@
   "name": "Savings Goals",
   "category": "standalone",
   "description": "Track savings toward specific goals — a thermometer per goal, dated contribution history, pace-based finish projections, deadline on-track indicators, and one-move lump-sum (waterfall) allocation across goals.",
-  "tech": ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "SQLite (better-sqlite3)"],
-  "status": { "prod": "live", "dev": "live" },
-  "deploy": { "prod": { "port": 4740 }, "dev": { "port": 4750 } }
+  "tech": [
+    "Next.js 16",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS v4",
+    "SQLite (better-sqlite3)"
+  ],
+  "status": {
+    "prod": "live",
+    "dev": "live"
+  },
+  "jarvis": {
+    "api": {
+      "prod": "http://127.0.0.1:4740",
+      "dev": "http://127.0.0.1:4750"
+    },
+    "manifest": "/api/jarvis",
+    "auth": "jarvis_token",
+    "token_file": "~/.config/jarvis/savings-tracker.env",
+    "token_var": "JARVIS_TOKEN",
+    "private_to": [
+      "dan"
+    ]
+  },
+  "deploy": {
+    "prod": {
+      "port": 4740
+    },
+    "dev": {
+      "port": 4750
+    }
+  }
 }
